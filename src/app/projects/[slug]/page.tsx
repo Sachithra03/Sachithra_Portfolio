@@ -6,16 +6,17 @@ import { Project } from '@/models/Project';
 import { ArrowLeft, ExternalLink, Github, Layers } from 'lucide-react';
 
 interface ProjectPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
   await connectToDatabase();
-  const project = await Project.findOne({ slug: params.slug.toLowerCase() });
+  const project = await Project.findOne({ slug: slug.toLowerCase() });
 
   if (!project) {
     return {
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
   await connectToDatabase();
-  const projectDoc = await Project.findOne({ slug: params.slug.toLowerCase() }).lean();
+  const projectDoc = await Project.findOne({ slug: slug.toLowerCase() }).lean();
 
   if (!projectDoc) {
     notFound();

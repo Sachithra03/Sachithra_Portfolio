@@ -57,7 +57,7 @@ export async function verifyAdminSession(req: NextRequest): Promise<AdminSession
  * Retrieve current admin session in Server Components.
  */
 export async function getCurrentAdmin(): Promise<AdminSessionPayload | null> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
   return await verifySessionToken(token);

@@ -7,16 +7,17 @@ import { ArrowLeft, Clock, Calendar } from 'lucide-react';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 
 interface NotePageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
+  const { slug } = await params;
   await connectToDatabase();
-  const note = await Note.findOne({ slug: params.slug.toLowerCase(), published: true });
+  const note = await Note.findOne({ slug: slug.toLowerCase(), published: true });
 
   if (!note) {
     return {
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
 }
 
 export default async function NoteDetailPage({ params }: NotePageProps) {
+  const { slug } = await params;
   await connectToDatabase();
-  const noteDoc = await Note.findOne({ slug: params.slug.toLowerCase(), published: true }).lean();
+  const noteDoc = await Note.findOne({ slug: slug.toLowerCase(), published: true }).lean();
 
   if (!noteDoc) {
     notFound();

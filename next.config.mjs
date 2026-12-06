@@ -16,9 +16,7 @@ const nextConfig = {
       },
     ],
   },
-  experimental: {
-    serverComponentsExternalPackages: ['mongoose', 'mongodb', 'bcryptjs'],
-  },
+  serverExternalPackages: ['mongoose', 'mongodb', 'bcryptjs'],
 };
 
 export default nextConfig;
